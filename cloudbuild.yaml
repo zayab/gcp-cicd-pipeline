@@ -1,0 +1,20 @@
+steps:
+  - name: "gcr.io/cloud-builders/docker"
+    args: ["build", "-t", "us-central1-docker.pkg.dev/keen-ally-498117-c7/app-repo/cicd-app:$COMMIT_SHA", "."]
+
+  - name: "gcr.io/cloud-builders/docker"
+    args: ["push", "us-central1-docker.pkg.dev/keen-ally-498117-c7/app-repo/cicd-app:$COMMIT_SHA"]
+
+  - name: "gcr.io/google.com/cloudsdktool/cloud-sdk"
+    args:
+      - gcloud
+      - run
+      - deploy
+      - cicd-app
+      - --image=us-central1-docker.pkg.dev/keen-ally-498117-c7/app-repo/cicd-app:$COMMIT_SHA
+      - --region=us-central1
+      - --platform=managed
+      - --allow-unauthenticated
+
+images:
+  - "us-central1-docker.pkg.dev/keen-ally-498117-c7/app-repo/cicd-app:$COMMIT_SHA"
