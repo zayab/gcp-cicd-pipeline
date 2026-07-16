@@ -18,3 +18,6 @@ steps:
 
 images:
   - "us-central1-docker.pkg.dev/keen-ally-498117-c7/app-repo/cicd-app:$COMMIT_SHA"
+
+options:
+  logging: CLOUD_LOGGING_ONLY
